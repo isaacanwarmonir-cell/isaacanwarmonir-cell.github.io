@@ -82,6 +82,18 @@
   .contact .num{display:inline-block;direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800;font-size:20px;text-decoration:none;margin-top:6px}
   .shot{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:18px;border:1px solid var(--line);background:#000}
   .site-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--gold);font-weight:800;text-decoration:none;border-bottom:1px solid rgba(215,178,107,.4);padding-bottom:2px}
+  .steps{list-style:none;margin:14px 0 0;padding:6px 18px;background:var(--panel);border-radius:20px}
+  .steps li{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;font-weight:700}
+  .steps li:first-child{border-top:0}
+  .steps .n{flex:0 0 26px;width:26px;height:26px;border-radius:999px;display:inline-grid;place-items:center;background:rgba(215,178,107,.14);color:var(--gold);font-size:13px;font-weight:800}
+  .script{background:var(--panel);border-radius:20px;padding:14px 18px}
+  .script .lines{list-style:none;margin:4px 0 0;padding:0}
+  .script .lines li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
+  .script .lines li:first-child{border-top:0}
+  .script .tc{flex:0 0 54px;color:var(--gold);font-size:12.5px;font-weight:800;padding-top:3px;white-space:nowrap}
+  .qr{display:flex;align-items:center;gap:16px;margin-top:24px}
+  .qr img{width:128px;height:128px;flex:0 0 128px;border-radius:12px;background:#fff;padding:7px;border:1px solid var(--line)}
+  .qr p{color:var(--muted);font-size:14px;max-width:190px}
   footer{padding:26px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   a{color:inherit}
 </style>
@@ -96,11 +108,24 @@
       <p class="lede">مونتاج وإعلانات فيديو قصيرة</p>
       <p class="sub">إعلانات رأسية للعيادات والمشاريع، جاهزة للنشر على إنستغرام وتيك توك وواتساب. أشتغل على موادك، أو أصوّر بنفسي.</p>
       <div class="cta">
-        <a class="btn btn-wa" href="https://wa.me/9647743518560">واتساب</a>
+        <a class="btn btn-wa" href="https://wa.me/9647743518560?text=%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88">واتساب</a>
         <a class="btn btn-ghost" href="#work">شوف الشغل</a>
       </div>
     </div>
   </header>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>شلون نشتغل</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">١</span><span>كلمني على الواتساب</span></li>
+        <li><span class="n">٢</span><span>أدزلك السكريبت قبل أي فلوس</span></li>
+        <li><span class="n">٣</span><span>تستلم الفيديو بثلاث أيام</span></li>
+      </ol>
+    </div>
+  </section>
 
   <section id="work">
     <div class="wrap">
@@ -152,6 +177,27 @@
           <p class="meta">لقطات استخدمتها داخل الإعلان</p>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="script">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>نموذج سكريبت — إعلان عيادة أسنان</h2>
+      </div>
+      <div class="script" style="margin-top:14px">
+        <p class="meta" style="margin:0">السكريبت اللي كتبته للإعلان، سطر بسطر، بالعراقي.</p>
+        <ol class="lines">
+          <li><span class="tc">٠-٦ ث</span><span>كل ما تضحك، تغطي فمك؟</span></li>
+          <li><span class="tc">٦-١٢ ث</span><span>المشكلة مو بضحكتك. المشكلة إنك مضايقة منها.</span></li>
+          <li><span class="tc">١٢-٢٠ ث</span><span>السن المكسور، واللون اللي ما يعجبك، والفراغ اللي يخليك تتردد، كلها أشياء تتصور.</span></li>
+          <li><span class="tc">٢٠-٢٦ ث</span><span>تبييض، حشوات تجميلية، تقويم، وهوليود سمايل.</span></li>
+          <li><span class="tc">٢٦-٣٤ ث</span><span>تجي العيادة، ونجيك الجلسة بهدوء، وكل خطوة نشرحلك قبل ما نبدأها.</span></li>
+          <li><span class="tc">٣٤-٤١ ث</span><span>نظافة وتعقيم وأجهزة حديثة، لأن اللي يحط إيده بفمك لازم تثق بيه.</span></li>
+          <li><span class="tc">٤١-٤٨ ث</span><span>وما نخلص بالجلسة. نتابع معاك بعدها، لحد ما تنسا إنك كنت تغطي فمك.</span></li>
+          <li><span class="tc">٤٨-٥٤ ث</span><span>احجز موعدك اليوم على الواتساب.</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -212,7 +258,11 @@
       <p class="sub" style="margin-top:0">ابعث لي نوع المشروع، وأرد عليك بخطة وسعر.</p>
       <a class="num" href="tel:+9647743518560" dir="ltr">0774 351 8560</a>
       <div class="cta">
-        <a class="btn btn-wa" href="https://wa.me/9647743518560">افتح واتساب</a>
+        <a class="btn btn-wa" href="https://wa.me/9647743518560?text=%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88">افتح واتساب</a>
+      </div>
+      <div class="qr">
+        <img src="qr.png" alt="كود يفتح البورتفوليو" width="128" height="128" loading="lazy">
+        <p>صوّر الكود وافتح البورتفوليو على تلفونك.</p>
       </div>
     </div>
   </section>
@@ -224,4 +274,5 @@
 </main>
 </body>
 </html>
+
 
