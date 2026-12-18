@@ -224,6 +224,56 @@
     html{scroll-behavior:auto}
     *{transition:none!important}
   }
+
+  /* ---------- raw / final wipe ---------- */
+  .wipe{margin-top:18px}
+  .wipe__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .wipe__title{font-size:16px;font-weight:800;margin:0}
+  .wipe__hint{font-size:12.5px;color:var(--muted)}
+  .wipe__frame{position:relative;max-width:330px;margin:0 auto;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;
+    background:#000;border:1px solid var(--line);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .wipe__frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .wipe__top{clip-path:inset(0 0 0 var(--x,50%))}
+  html[dir="rtl"] .wipe__top{clip-path:inset(0 var(--x,50%) 0 0)}
+  .wipe__lab{position:absolute;top:10px;z-index:3;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    padding:4px 9px;border-radius:999px;background:rgba(8,10,12,.78);color:#f3ede1;pointer-events:none}
+  .wipe__lab--a{inset-inline-start:10px}
+  .wipe__lab--b{inset-inline-end:10px}
+  .wipe__bar{position:absolute;top:0;bottom:0;width:44px;margin-inline-start:-22px;inset-inline-start:var(--x,50%);
+    z-index:4;display:grid;place-items:center;cursor:ew-resize;touch-action:none;background:transparent;border:0;padding:0}
+  .wipe__bar::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+  .wipe__knob{position:relative;width:40px;height:40px;border-radius:999px;background:rgba(10,12,14,.72);
+    border:1.5px solid rgba(255,255,255,.85);display:grid;place-items:center;color:#fff}
+  .wipe__knob svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .wipe__bar:focus-visible{outline:none}
+  .wipe__bar:focus-visible .wipe__knob{box-shadow:0 0 0 4px rgba(201,164,92,.55)}
+  .wipe__play{position:absolute;inset-inline-start:50%;bottom:12px;transform:translateX(-50%);z-index:5;
+    display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);background:rgba(10,12,14,.66);
+    color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;background:rgba(10,12,14,.82)}
+  .wipe__play svg{width:12px;height:12px;fill:currentColor}
+  .wipe__note{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center}
+
+  /* ---------- script lines ---------- */
+  .script .lines li.line{cursor:pointer;position:relative;transition:color .15s,background .15s;border-radius:10px}
+  .script .lines li.line:hover{background:rgba(201,164,92,.08);color:var(--ink)}
+  .script .lines li.line:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .script .lines li.line .go{flex:0 0 auto;align-self:center;width:26px;height:26px;border-radius:999px;
+    border:1px solid rgba(201,164,92,.45);color:var(--gold);display:grid;place-items:center;font-size:10px;opacity:.9}
+  .script .lines li.line:hover .go{background:rgba(201,164,92,.16)}
+  .script__hint{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+  /* ---------- storyboard ---------- */
+  .sb{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+  .sb__row{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;padding:10px;
+    border:1px solid var(--line);border-radius:16px;background:var(--panel);
+    opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .sb__row.is-in{opacity:1;transform:none}
+  .sb__row img{width:88px;height:156px;object-fit:cover;border-radius:10px;background:#000;display:block}
+  .sb__n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+    background:rgba(201,164,92,.16);color:var(--gold);font-size:11.5px;font-weight:800;margin-inline-end:7px}
+  .sb__line{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0}
+  .sb__tc{font-size:11.5px;color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+  @media (prefers-reduced-motion:reduce){.sb__row{transition:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -403,7 +453,7 @@
       <figure class="card" id="dental">
         <span class="tag"><span class="ar">نموذج</span><span class="en">Sample</span></span>
         <div class="player">
-          <video controls playsinline preload="none" poster="dental-poster.jpg">
+          <video id="dentalVideo" controls playsinline preload="none" poster="dental-poster.jpg">
             <source src="dental.mp4" type="video/mp4">
             <a href="dental.mp4"><span class="ar">افتح الفيديو</span><span class="en">Open the video</span></a>
           </video>
@@ -429,6 +479,37 @@
             <span class="ar">السكريبت اللي اشتغل عليه</span><span class="en">The script behind it</span>
           </a>
         </figcaption>
+      </figure>
+
+      <figure class="wipe" id="wipe">
+        <div class="wipe__head">
+          <h3 class="wipe__title">
+            <span class="ar">نفس اللحظة، خام ومونتاج</span>
+            <span class="en">Same moment, raw and edited</span>
+          </h3>
+          <span class="wipe__hint"><span class="ar">اسحب الفاصل</span><span class="en">Drag the divider</span></span>
+        </div>
+        <div class="wipe__frame" id="wipeFrame">
+          <video id="wipeRaw" muted loop playsinline preload="none" poster="wipe-poster.jpg" aria-label="Raw clip"></video>
+          <video id="wipeFin" class="wipe__top" muted loop playsinline preload="none" poster="wipe-poster.jpg" aria-label="Edited clip"></video>
+          <span class="wipe__lab wipe__lab--a"><span class="ar">الخام</span><span class="en">Raw</span></span>
+          <span class="wipe__lab wipe__lab--b"><span class="ar">بعد المونتاج</span><span class="en">After the edit</span></span>
+          <button class="wipe__bar" id="wipeBar" type="button" role="slider"
+                  aria-label="Divider between raw and edited" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+                  aria-valuetext="50 percent raw">
+            <span class="wipe__knob" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 6 4 12l5 6M15 6l5 6-5 6"/></svg>
+            </span>
+          </button>
+          <button class="wipe__play" id="wipePlay" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span class="ar">شغّل</span><span class="en">Play</span>
+          </button>
+        </div>
+        <p class="wipe__note">
+          <span class="ar">نفس الأربع ثواني ونص من نفس اللقطة: على اليسار الكاميرا الخام، وعلى اليمين بعد التصحيح والتدرّج.</span>
+          <span class="en">The same four and a half seconds of the same shot: the camera raw on the left, after the grade and edit on the right.</span>
+        </p>
       </figure>
 
       <figure class="card">
@@ -517,53 +598,99 @@
       </div>
       <div class="script">
         <ol class="lines">
-          <li>
+          <li class="line" data-t="0" role="button" tabindex="0">
             <span class="tc"><span class="ar">٠-٦ ث</span><span class="en">0–6s</span></span>
             <span class="ar">كل ما تضحك، تغطي فمك؟</span>
             <span class="en">Every time you laugh, do you cover your mouth?</span>
+            <span class="go" aria-hidden="true">▶</span>
           </li>
-          <li>
+          <li class="line" data-t="6" role="button" tabindex="0">
             <span class="tc"><span class="ar">٦-١٢ ث</span><span class="en">6–12s</span></span>
             <span class="ar">المشكلة مو بضحكتك. المشكلة إنك مضايقة منها.</span>
             <span class="en">The problem isn't your laugh. The problem is that it bothers you.</span>
+            <span class="go" aria-hidden="true">▶</span>
           </li>
-          <li>
+          <li class="line" data-t="12" role="button" tabindex="0">
             <span class="tc"><span class="ar">١٢-٢٠ ث</span><span class="en">12–20s</span></span>
             <span class="ar">السن المكسور، واللون اللي ما يعجبك، والفراغ اللي يخليك تتردد، كلها أشياء تتصور.</span>
             <span class="en">The broken tooth, the colour you don't like, the gap that makes you hesitate — all of it can be fixed.</span>
+            <span class="go" aria-hidden="true">▶</span>
           </li>
-          <li>
+          <li class="line" data-t="20" role="button" tabindex="0">
             <span class="tc"><span class="ar">٢٠-٢٦ ث</span><span class="en">20–26s</span></span>
             <span class="ar">تبييض، حشوات تجميلية، تقويم، وهوليود سمايل.</span>
             <span class="en">Whitening, cosmetic fillings, braces, and Hollywood Smile.</span>
+            <span class="go" aria-hidden="true">▶</span>
           </li>
-          <li>
+          <li class="line" data-t="26" role="button" tabindex="0">
             <span class="tc"><span class="ar">٢٦-٣٤ ث</span><span class="en">26–34s</span></span>
             <span class="ar">تجي العيادة، ونجيك الجلسة بهدوء، وكل خطوة نشرحلك قبل ما نبدأها.</span>
             <span class="en">You come to the clinic, we take the session calmly, and we explain every step before we start it.</span>
+            <span class="go" aria-hidden="true">▶</span>
           </li>
-          <li>
+          <li class="line" data-t="34" role="button" tabindex="0">
             <span class="tc"><span class="ar">٣٤-٤١ ث</span><span class="en">34–41s</span></span>
             <span class="ar">نظافة وتعقيم وأجهزة حديثة، لأن اللي يحط إيده بفمك لازم تثق بيه.</span>
             <span class="en">Cleanliness, sterilisation and modern equipment, because whoever puts their hands in your mouth has to be someone you trust.</span>
+            <span class="go" aria-hidden="true">▶</span>
           </li>
-          <li>
+          <li class="line" data-t="41" role="button" tabindex="0">
             <span class="tc"><span class="ar">٤١-٤٨ ث</span><span class="en">41–48s</span></span>
             <span class="ar">وما نخلص بالجلسة. نتابع معاك بعدها، لحد ما تنسا إنك كنت تغطي فمك.</span>
             <span class="en">And it doesn't end with the session. We follow up with you after it, until you forget you used to cover your mouth.</span>
+            <span class="go" aria-hidden="true">▶</span>
           </li>
-          <li>
+          <li class="line" data-t="48" role="button" tabindex="0">
             <span class="tc"><span class="ar">٤٨-٥٤ ث</span><span class="en">48–54s</span></span>
             <span class="ar">احجز موعدك اليوم على الواتساب.</span>
             <span class="en">Book your appointment today on WhatsApp.</span>
+            <span class="go" aria-hidden="true">▶</span>
           </li>
         </ol>
+        <p class="script__hint">
+          <span class="ar">اضغط أي سطر يوديك للفيديو ويشغّله من نفس اللحظة.</span>
+          <span class="en">Tap any line to jump to the film and play it from that moment.</span>
+        </p>
       </div>
       <div class="script__cta">
         <a class="btn btn-ghost" href="#dental">
           <span class="ar">شوف الفيديو اللي طلع من السكريبت ده</span>
           <span class="en">See the film this script became</span>
         </a>
+      </div>
+
+      <h3 class="subhead" style="margin-top:34px">
+        <span class="ar">الستوري بورد</span><span class="en">Storyboard</span>
+      </h3>
+      <p class="desc">
+        <span class="ar">كل ضربة من الضربات الثمانية، مع اللقطة اللي طلعت منها والسطر اللي ينقال فوقها.</span>
+        <span class="en">All eight beats, with the frame that came out of each one and the line spoken over it.</span>
+      </p>
+      <div class="sb" id="storyboard">
+        <div class="sb__row"><img src="sb-3.jpg" alt="Beat 1 frame" loading="lazy" decoding="async" width="88" height="156">
+          <div><p class="sb__line"><span class="sb__n">1</span><span class="ar">كل ما تضحك، تغطي فمك؟</span><span class="en">Every time you laugh, do you cover your mouth?</span></p>
+          <p class="sb__tc">0–6s</p></div></div>
+        <div class="sb__row"><img src="sb-9.jpg" alt="Beat 2 frame" loading="lazy" decoding="async" width="88" height="156">
+          <div><p class="sb__line"><span class="sb__n">2</span><span class="ar">المشكلة مو بضحكتك. المشكلة إنك مضايقة منها.</span><span class="en">The problem isn't your laugh. The problem is that it bothers you.</span></p>
+          <p class="sb__tc">6–12s</p></div></div>
+        <div class="sb__row"><img src="sb-16.jpg" alt="Beat 3 frame" loading="lazy" decoding="async" width="88" height="156">
+          <div><p class="sb__line"><span class="sb__n">3</span><span class="ar">السن المكسور، واللون اللي ما يعجبك، والفراغ اللي يخليك تتردد، كلها أشياء تتصور.</span><span class="en">The broken tooth, the colour you don't like, the gap that makes you hesitate — all of it can be fixed.</span></p>
+          <p class="sb__tc">12–20s</p></div></div>
+        <div class="sb__row"><img src="sb-23.jpg" alt="Beat 4 frame" loading="lazy" decoding="async" width="88" height="156">
+          <div><p class="sb__line"><span class="sb__n">4</span><span class="ar">تبييض، حشوات تجميلية، تقويم، وهوليود سمايل.</span><span class="en">Whitening, cosmetic fillings, braces, and Hollywood Smile.</span></p>
+          <p class="sb__tc">20–26s</p></div></div>
+        <div class="sb__row"><img src="sb-30.jpg" alt="Beat 5 frame" loading="lazy" decoding="async" width="88" height="156">
+          <div><p class="sb__line"><span class="sb__n">5</span><span class="ar">تجي العيادة، ونجيك الجلسة بهدوء، وكل خطوة نشرحلك قبل ما نبدأها.</span><span class="en">You come to the clinic, we take the session calmly, and we explain every step before we start it.</span></p>
+          <p class="sb__tc">26–34s</p></div></div>
+        <div class="sb__row"><img src="sb-37.jpg" alt="Beat 6 frame" loading="lazy" decoding="async" width="88" height="156">
+          <div><p class="sb__line"><span class="sb__n">6</span><span class="ar">نظافة وتعقيم وأجهزة حديثة، لأن اللي يحط إيده بفمك لازم تثق بيه.</span><span class="en">Cleanliness, sterilisation and modern equipment, because whoever puts their hands in your mouth has to be someone you trust.</span></p>
+          <p class="sb__tc">34–41s</p></div></div>
+        <div class="sb__row"><img src="sb-44_5.jpg" alt="Beat 7 frame" loading="lazy" decoding="async" width="88" height="156">
+          <div><p class="sb__line"><span class="sb__n">7</span><span class="ar">وما نخلص بالجلسة. نتابع معاك بعدها، لحد ما تنسا إنك كنت تغطي فمك.</span><span class="en">And it doesn't end with the session. We follow up with you after it, until you forget you used to cover your mouth.</span></p>
+          <p class="sb__tc">41–48s</p></div></div>
+        <div class="sb__row"><img src="sb-51.jpg" alt="Beat 8 frame" loading="lazy" decoding="async" width="88" height="156">
+          <div><p class="sb__line"><span class="sb__n">8</span><span class="ar">احجز موعدك اليوم على الواتساب.</span><span class="en">Book your appointment today on WhatsApp.</span></p>
+          <p class="sb__tc">48–54s</p></div></div>
       </div>
     </div>
   </section>
@@ -846,6 +973,167 @@ var NAME_EN = "Isaac Anwar";
       vBtn.setAttribute("aria-pressed", "false");
     });
   }
+
+  /* ---------- raw / final wipe ---------- */
+  (function () {
+    var frame = document.getElementById("wipeFrame");
+    var raw = document.getElementById("wipeRaw");
+    var fin = document.getElementById("wipeFin");
+    var barEl = document.getElementById("wipeBar");
+    var playBtn = document.getElementById("wipePlay");
+    if (!frame || !raw || !fin || !barEl) return;
+
+    raw.src = "wipe-raw.mp4";
+    fin.src = "wipe-final.mp4";
+
+    var x = 50, dragging = false, loaded = false;
+
+    function setX(v, announce) {
+      x = Math.max(0, Math.min(100, v));
+      frame.style.setProperty("--x", x + "%");
+      barEl.setAttribute("aria-valuenow", String(Math.round(x)));
+      barEl.setAttribute("aria-valuetext", Math.round(x) + " percent raw");
+      if (announce) frame.dataset.touched = "1";
+    }
+    setX(50, false);
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      raw.preload = "auto"; fin.preload = "auto";
+      raw.load(); fin.load();
+    }
+
+    function fromEvent(e) {
+      var r = frame.getBoundingClientRect();
+      return (e.clientX - r.left) / r.width * 100;
+    }
+
+    frame.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".wipe__play")) return;
+      dragging = true;
+      if (frame.setPointerCapture && e.pointerId != null) {
+        try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      setX(fromEvent(e), true);
+      e.preventDefault();
+    });
+    frame.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      setX(fromEvent(e), true);
+      e.preventDefault();
+    });
+    function endDrag() { dragging = false; }
+    frame.addEventListener("pointerup", endDrag);
+    frame.addEventListener("pointercancel", endDrag);
+    frame.addEventListener("pointerleave", function () { if (dragging) endDrag(); });
+
+    barEl.addEventListener("keydown", function (e) {
+      var step = e.shiftKey ? 10 : 2, used = true;
+      if (e.key === "ArrowLeft") setX(x - step, true);
+      else if (e.key === "ArrowRight") setX(x + step, true);
+      else if (e.key === "Home") setX(0, true);
+      else if (e.key === "End") setX(100, true);
+      else used = false;
+      if (used) e.preventDefault();
+    });
+
+    function both(fn) { try { fn(raw); } catch (e) {} try { fn(fin); } catch (e) {} }
+    function play() {
+      load();
+      both(function (v) { v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
+      playBtn.setAttribute("aria-pressed", "true");
+      playBtn.classList.add("is-playing");
+    }
+    function pause() {
+      both(function (v) { v.pause(); });
+      playBtn.setAttribute("aria-pressed", "false");
+      playBtn.classList.remove("is-playing");
+    }
+    playBtn.addEventListener("click", function () {
+      if (raw.paused) play(); else pause();
+    });
+
+    /* one clock: keep the two clips on the same frame, never let them drift */
+    function tick() {
+      if (!raw.paused && !fin.paused) {
+        var d = raw.currentTime - fin.currentTime;
+        if (Math.abs(d) > 0.05) fin.currentTime = raw.currentTime;
+      } else if (!raw.paused && fin.paused) {
+        fin.play().catch(function () {});
+      } else if (raw.paused && !fin.paused) {
+        fin.pause();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    /* only run while it is on screen, and only start loading when it is near */
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) { load(); if (frame.dataset.auto !== "0") play(); }
+          else { pause(); }
+        });
+      }, { threshold: 0.35 }).observe(frame);
+    } else { load(); }
+
+    /* first drag or tap on the play button means the visitor is driving */
+    frame.addEventListener("pointerdown", function () { frame.dataset.auto = "0"; });
+  })();
+
+  /* ---------- script lines seek the film ---------- */
+  (function () {
+    var film = document.getElementById("dentalVideo");
+    if (!film) return;
+    function seek(t) {
+      try { film.preload = "auto"; } catch (e) {}
+      try { film.currentTime = t; } catch (e) {}
+      var pr = film.play();
+      if (pr && pr.catch) pr.catch(function () {});
+      film.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    var lines = document.querySelectorAll(".script .lines li.line");
+    for (var i = 0; i < lines.length; i++) {
+      (function (li) {
+        var t = parseFloat(li.getAttribute("data-t")) || 0;
+        li.addEventListener("click", function (e) { e.preventDefault(); seek(t + 0.2); });
+        li.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); seek(t + 0.2); }
+        });
+      })(lines[i]);
+    }
+  })();
+
+  /* ---------- storyboard reveals on scroll ---------- */
+  (function () {
+    var rows = document.querySelectorAll(".sb__row");
+    if (!rows.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      for (var i = 0; i < rows.length; i++) rows[i].classList.add("is-in");
+      return;
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+    for (var j = 0; j < rows.length; j++) io.observe(rows[j]);
+  })();
+
+  /* ---------- nothing plays while it is off screen ---------- */
+  (function () {
+    var vids = document.querySelectorAll("video");
+    if (!vids.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var v = en.target;
+        if (!en.isIntersecting && !v.paused && v.id !== "wipeRaw" && v.id !== "wipeFin") v.pause();
+      });
+    }, { threshold: 0.15 });
+    for (var i = 0; i < vids.length; i++) io.observe(vids[i]);
+  })();
 
   var bar = document.getElementById("topbar");
   function onScroll() {
