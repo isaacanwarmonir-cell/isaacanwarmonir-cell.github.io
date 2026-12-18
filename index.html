@@ -170,6 +170,11 @@
   .faq__q{font-size:15px;font-weight:800;color:var(--ink)}
   .faq__a{font-size:14.5px;color:var(--muted);margin-top:4px}
 
+  /* work subheads */
+  .subhead{display:flex;align-items:center;gap:12px;margin:30px 0 14px;font-size:14.5px;font-weight:800;color:var(--gold-soft)}
+  .subhead::after{content:"";flex:1;height:1px;background:var(--line)}
+  .subhead:first-of-type{margin-top:2px}
+
   /* script */
   .script{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:16px 18px}
   .script .lines{list-style:none;padding:0;margin:6px 0 0}
@@ -250,17 +255,13 @@
         <span class="en">Web developer and video editor</span>
       </p>
       <p class="sub">
-        <span class="ar">إعلانات رأسية للعيادات والمشاريع، جاهزة للنشر على إنستغرام وتيك توك وواتساب. أشتغل على موادك، أو أصوّر بنفسي.</span>
-        <span class="en">Vertical ads for clinics and small businesses, ready for Instagram, TikTok and WhatsApp. I work from your footage, or shoot it myself.</span>
+        <span class="ar">أبني المواقع كاملة: التصميم، البرمجة، والنشر. وأصنع إعلانات رأسية للعيادات والمشاريع، جاهزة للنشر على إنستغرام وتيك توك وواتساب. أشتغل على موادك، أو أصوّر بنفسي.</span>
+        <span class="en">I build websites end to end: the design, the code and the launch. And I make vertical ads for clinics and small businesses, ready for Instagram, TikTok and WhatsApp. I work from your footage, or shoot it myself.</span>
       </p>
       <div class="about">
         <p>
-          <span class="ar">أبني المواقع كاملة: التصميم، البرمجة، والنشر.</span>
-          <span class="en">I build websites end to end: the design, the code and the launch.</span>
-        </p>
-        <p>
-          <span class="ar">وأصنع الإعلانات المرئية القصيرة: الفكرة، السكريبت، الصوت، والمونتاج.</span>
-          <span class="en">And I make short video ads: the idea, the script, the sound and the edit.</span>
+          <span class="ar">أصنع الإعلانات المرئية القصيرة: الفكرة، السكريبت، الصوت، والمونتاج.</span>
+          <span class="en">I make short video ads: the idea, the script, the sound and the edit.</span>
         </p>
         <p>
           <span class="ar">ما يميّز العمل معي أنك تحصل على الاثنين من مكان واحد: الموقع الذي يبيع، والإعلان الذي يجلب العملاء إليه.</span>
@@ -333,10 +334,47 @@
           <span class="en">The work</span>
         </h2>
         <span class="sec__note">
-          <span class="ar">ثلاثة أفلام وواجهات تطبيق</span>
-          <span class="en">Three films and app screens</span>
+          <span class="ar">موقع وثلاثة أفلام</span>
+          <span class="en">One website and three films</span>
         </span>
       </div>
+
+      <h3 class="subhead">
+        <span class="ar">مواقع</span><span class="en">Websites</span>
+      </h3>
+
+      <figure class="card">
+        <img class="shot" src="shaoor-shot.jpg?v=2" alt="موقع مطعم وكافيه شعور على الموبايل / SHAOOR site on a phone" loading="lazy">
+        <figcaption style="margin-top:16px">
+          <h3>
+            <span class="ar">موقع مطعم وكافيه شعور</span>
+            <span class="en">SHAOOR restaurant and café website</span>
+          </h3>
+          <p class="meta">
+            <span class="ar">نموذج تصميم · عربي · للموبايل</span>
+            <span class="en">Design concept · Arabic · Mobile</span>
+          </p>
+          <p class="desc">
+            <span class="ar">موقع كامل لمطعم وكافيه شعور: القائمة بالصور، حجز طاولة، وموقع الفرع على الخريطة، بواجهة عربية على الموبايل.</span>
+            <span class="en">A full website for SHAOOR restaurant and café: a photo menu, table booking, and the branch location on a map, with an Arabic interface built for phones.</span>
+          </p>
+          <p class="desc">
+            <span class="ar">مبني ومنشور على الويب، وتقدر تفتحه وتتنقّل فيه من الرابط تحت.</span>
+            <span class="en">Built and live on the web. You can open it and click through it from the link below.</span>
+          </p>
+          <p class="honest">
+            <span class="ar">نموذج تصميم فقط، وليس الموقع الرسمي للمطعم ولا يتبعه.</span>
+            <span class="en">A design concept only. It is not the restaurant's official site, and the restaurant does not run it.</span>
+          </p>
+          <a class="site-link" href="shaoor/">
+            <span class="ar">شوف الموقع</span><span class="en">View the site</span>
+          </a>
+        </figcaption>
+      </figure>
+
+      <h3 class="subhead">
+        <span class="ar">فيديو</span><span class="en">Video</span>
+      </h3>
 
       <figure class="card" id="dental">
         <span class="tag"><span class="ar">نموذج</span><span class="en">Sample</span></span>
@@ -506,50 +544,10 @@
     </div>
   </section>
 
-  <section class="sec" id="sites">
-    <div class="wrap">
-      <div class="sec__head">
-        <span class="sec__index">04</span>
-        <h2 class="sec__title">
-          <span class="ar">مواقع</span>
-          <span class="en">Websites</span>
-        </h2>
-        <span class="sec__note">
-          <span class="ar">تصميم وبناء</span>
-          <span class="en">Design and build</span>
-        </span>
-      </div>
-      <figure class="card">
-        <img class="shot" src="shaoor-shot.jpg?v=2" alt="موقع مطعم وكافيه شعور على الموبايل / SHAOOR site on a phone" loading="lazy">
-        <figcaption style="margin-top:16px">
-          <h3>
-            <span class="ar">موقع مطعم وكافيه شعور</span>
-            <span class="en">SHAOOR restaurant and café website</span>
-          </h3>
-          <p class="meta">
-            <span class="ar">نموذج تصميم · عربي · للموبايل</span>
-            <span class="en">Design concept · Arabic · Mobile</span>
-          </p>
-          <p class="desc">
-            <span class="ar">نموذج تصميم لموقع مطعم وكافيه شعور: القائمة بالصور، حجز طاولة، وموقع الفرع.</span>
-            <span class="en">A design concept for SHAOOR restaurant and café: a photo menu, table booking, and the branch location.</span>
-          </p>
-          <p class="honest">
-            <span class="ar">نموذج تصميم فقط، وليس الموقع الرسمي للمطعم ولا يتبعه.</span>
-            <span class="en">A design concept only. It is not the restaurant's official site, and the restaurant does not run it.</span>
-          </p>
-          <a class="site-link" href="shaoor/">
-            <span class="ar">شوف الموقع</span><span class="en">View the site</span>
-          </a>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section class="sec" id="prices">
     <div class="wrap">
       <div class="sec__head">
-        <span class="sec__index">05</span>
+        <span class="sec__index">04</span>
         <h2 class="sec__title">
           <span class="ar">الأسعار</span>
           <span class="en">Prices</span>
@@ -621,7 +619,7 @@
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec__head">
-        <span class="sec__index">06</span>
+        <span class="sec__index">05</span>
         <h2 class="sec__title">
           <span class="ar">أسئلة سريعة</span>
           <span class="en">Quick answers</span>
@@ -655,7 +653,7 @@
   <section class="sec contact" id="contact">
     <div class="wrap">
       <div class="sec__head">
-        <span class="sec__index">07</span>
+        <span class="sec__index">06</span>
         <h2 class="sec__title">
           <span class="ar">للتواصل</span>
           <span class="en">Contact</span>
