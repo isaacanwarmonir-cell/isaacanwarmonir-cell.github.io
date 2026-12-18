@@ -317,3 +317,10 @@ main{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
   .cinema-video{transition:none!important;transform:none}
 }
+
+
+/* Design-concept label (site is a design sample, not the restaurant's live site) */
+.concept-flag{display:inline-flex;flex-direction:column;align-items:center;gap:5px;margin:0 0 20px;padding:9px 20px;border:1px solid rgba(235,91,69,.6);border-radius:999px;background:rgba(235,91,69,.16);color:#ffd9cd;font-weight:800;font-size:clamp(.9rem,3.4vw,1.02rem);line-height:1.35;letter-spacing:.01em}
+.concept-flag small{display:block;font-weight:600;font-size:clamp(.64rem,2.7vw,.74rem);color:#e6bcae;letter-spacing:0}
+.concept-note{display:inline-block;margin:0 0 4px;padding:6px 14px;border:1px solid rgba(255,241,227,.34);border-radius:999px;background:rgba(19,15,18,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#ffe3d6;font-weight:700;font-size:clamp(.7rem,3vw,.82rem);line-height:1.65}
+@media(max-width:640px){.concept-flag{padding:8px 16px;margin-bottom:16px}.concept-note{font-size:.72rem;padding:5px 11px}}
