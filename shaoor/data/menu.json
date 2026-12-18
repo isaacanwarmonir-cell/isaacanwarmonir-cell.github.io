@@ -3,8 +3,6 @@
   "type": "مطعم وكافيه",
   "original_source": "download.pdf",
   "source_pages": 19,
-  "currency": "UNCONFIRMED_IN_SOURCE",
-  "currency_note": "Prices shown as numbers only in provided PDF; confirm IQD before publication.",
   "categories": [
     {
       "id": "c01",
@@ -1066,15 +1064,5 @@
     "categories": 18,
     "items": 129,
     "items_with_photos": 112
-  },
-  "review_needed": [
-    {
-      "id": "p13-07",
-      "question": "سعر كريب فيتوشيني نوتيلا يظهر 3000 في الملف، هل صحيح؟"
-    },
-    {
-      "id": "p03-11",
-      "question": "اسم أجنحة بفولو يحتاج تأكيد الصياغة"
-    }
-  ]
+}
 }
