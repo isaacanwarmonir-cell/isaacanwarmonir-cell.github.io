@@ -201,14 +201,27 @@ textarea{min-height:88px;resize:vertical}
   border:1px dashed rgba(15,93,85,.3);border-radius:16px;padding:13px 15px}
 .demo-note[hidden]{display:none}
 /* footer */
-footer{padding:clamp(34px,8vw,54px) var(--pad) 40px;text-align:center;font-size:13px;color:var(--ink-soft)}
+body{padding-bottom:calc(var(--barh,62px) + 10px + env(safe-area-inset-bottom,0px))}
+footer{padding:clamp(34px,8vw,54px) var(--pad) 30px;text-align:center;font-size:13px;color:var(--ink-soft)}
+.credit{margin:14px 0 0;font-size:11.5px;color:#20403c}
+.credit a{color:#0a3f3a;border-bottom:1px solid rgba(10,63,58,.4)}
+/* slim sticky bar, above the footer concept line, clear of the floating button */
+.stickybar{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));
+  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);
+  border-top:1px solid rgba(255,255,255,.9);box-shadow:0 -12px 30px -22px rgba(9,58,54,.6)}
+.stickybar p{margin:0;font-size:12.5px;font-weight:700;color:#07211e;line-height:1.3;text-align:center}
+.stickybar a{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;text-decoration:none;color:#fff;font-weight:700;font-size:12.5px;
+  padding:8px 13px;border-radius:999px;background:linear-gradient(160deg,#1f8f5f,#0e6b45);box-shadow:0 10px 22px -14px rgba(6,54,34,.9)}
+.stickybar a svg{width:14px;height:14px;fill:#fff}
 footer .concept-f{margin-top:10px;font-size:12px;font-weight:700;color:var(--teal-deep)}
 footer a{color:var(--teal-deep);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,93,85,.35)}
 /* sticky whatsapp */
-.fab{position:fixed;inset-inline-end:14px;bottom:14px;z-index:20;display:inline-flex;align-items:center;gap:8px;
+.fab{position:fixed;inset-inline-end:14px;bottom:calc(var(--barh,62px) + 14px + env(safe-area-inset-bottom,0px));z-index:20;transition:opacity .2s ease,transform .2s ease;display:inline-flex;align-items:center;gap:8px;
   font:inherit;font-size:14px;font-weight:700;color:#fff;text-decoration:none;padding:12px 17px;border-radius:999px;
   background:linear-gradient(160deg,#1f8f5f,#0e6b45);box-shadow:0 16px 30px -14px rgba(6,54,34,.85)}
 .fab svg{width:17px;height:17px;fill:#fff}
+.fab.is-hidden{opacity:0;transform:translateY(8px);pointer-events:none}
 </style>
 </head>
 <body data-lang="ar">
@@ -270,19 +283,19 @@ footer a{color:var(--teal-deep);font-weight:700;text-decoration:none;border-bott
     <h2><span class="ar">اختاري باب، ونشوف الخيارات</span><span class="en">Pick a door, and we look at the options</span></h2>
     <p class="sec-lead"><span class="ar">كل باب يوديچ لنفس الشي: استشارة أول، بعدها قرار.</span><span class="en">Every door leads to the same thing: a consultation first, then a decision.</span></p>
     <div class="doors">
-      <a class="door glass" href="#treatments" data-door-link="hair">
+      <a class="door glass" href="#treatments" data-door-link="hair" data-topic-ar="إزالة الشعر بالليزر" data-topic-en="Laser hair removal">
         <div class="orb o1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-6 3-9 8-9s8 3 8 9"/><path d="M12 11V4"/><path d="M9 7l3-3 3 3"/></svg></div>
         <h3><span class="ar">الشعر الزائد</span><span class="en">Excess hair</span></h3>
         <p><span class="ar">ليزر وإزالة شعر، بعد ما نحدد النوع المناسب لبشرتچ.</span><span class="en">Laser and hair removal, after we choose the type that suits your skin.</span></p>
         <span class="go"><span class="ar">شوفي الخيارات</span><span class="en">See the options</span> ←</span>
       </a>
-      <a class="door glass" href="#treatments" data-door-link="face">
+      <a class="door glass" href="#treatments" data-door-link="face" data-topic-ar="استشارة عن ملامح الوجه" data-topic-en="a consultation about facial features">
         <div class="orb o2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M9 11h.01M15 11h.01M9.5 15c1.6 1.2 3.4 1.2 5 0"/></svg></div>
         <h3><span class="ar">ملامح الوجه</span><span class="en">Facial features</span></h3>
         <p><span class="ar">بوتوكس، فيلر، نضارة، وتقشير، حسب ما يناسبچ.</span><span class="en">Botox, filler, brightening and peels, as suits you.</span></p>
         <span class="go"><span class="ar">شوفي الخيارات</span><span class="en">See the options</span> ←</span>
       </a>
-      <a class="door glass" href="#book">
+      <a class="door glass" href="#book" data-topic-ar="استشارة عن الابتسامة والأسنان" data-topic-en="a consultation about smile and teeth">
         <div class="orb o3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9c0-2 1.6-3.5 4-3.5S12 7 12 9s-1.6 3.5-4 3.5S4 11 4 9z"/><path d="M20 9c0-2-1.6-3.5-4-3.5S12 7 12 9"/><path d="M6 20c0-3 2.7-5 6-5s6 2 6 5"/></svg></div>
         <h3><span class="ar">الابتسامة والأسنان</span><span class="en">Smile and teeth</span></h3>
         <p><span class="ar">نتكلم عن خيارات الابتسامة بالاستشارة.</span><span class="en">We talk through the smile options in the consultation.</span></p>
@@ -389,19 +402,19 @@ footer a{color:var(--teal-deep);font-weight:700;text-decoration:none;border-bott
         <div class="field"><label for="f-phone"><span class="ar">رقم الهاتف</span><span class="en">Phone number</span></label><input id="f-phone" name="phone" inputmode="tel" autocomplete="tel"></div>
         <div class="field full"><label for="f-service"><span class="ar">الخدمة</span><span class="en">Service</span></label>
           <select id="f-service" name="service">
-            <option value="">استشارة عامة / General consultation</option>
-            <option>إزالة الشعر بالليزر</option>
-            <option>البوتوكس</option>
-            <option>الفيلر وامتلاء الشفاه</option>
-            <option>جلسات النضارة</option>
-            <option>التقشير الكيميائي</option>
-            <option>HydraFacial</option>
-            <option>Skin Boosters</option>
-            <option>PRP</option>
-            <option>علاج حب الشباب</option>
-            <option>علاج الكلف والتصبغات</option>
-            <option>الندبات والمسام</option>
-            <option>شد الجسم ونحته</option>
+            <option value="" data-ar="استشارة عامة" data-en="a general consultation">استشارة عامة / General consultation</option>
+            <option data-ar="إزالة الشعر بالليزر" data-en="Laser hair removal">إزالة الشعر بالليزر</option>
+            <option data-ar="البوتوكس" data-en="Botox">البوتوكس</option>
+            <option data-ar="الفيلر وامتلاء الشفاه" data-en="Filler and lip volume">الفيلر وامتلاء الشفاه</option>
+            <option data-ar="جلسات النضارة" data-en="Brightening sessions">جلسات النضارة</option>
+            <option data-ar="التقشير الكيميائي" data-en="Chemical peel">التقشير الكيميائي</option>
+            <option data-ar="HydraFacial" data-en="HydraFacial">HydraFacial</option>
+            <option data-ar="Skin Boosters" data-en="Skin Boosters">Skin Boosters</option>
+            <option data-ar="PRP" data-en="PRP">PRP</option>
+            <option data-ar="علاج حب الشباب" data-en="Acne treatment">علاج حب الشباب</option>
+            <option data-ar="علاج الكلف والتصبغات" data-en="Melasma and pigmentation">علاج الكلف والتصبغات</option>
+            <option data-ar="الندبات والمسام" data-en="Scars and pores">الندبات والمسام</option>
+            <option data-ar="شد الجسم ونحته" data-en="Body tightening and contouring">شد الجسم ونحته</option>
           </select>
         </div>
         <div class="field"><label for="f-day"><span class="ar">اليوم المفضل</span><span class="en">Preferred day</span></label><input id="f-day" name="day"></div>
@@ -417,15 +430,26 @@ footer a{color:var(--teal-deep);font-weight:700;text-decoration:none;border-bott
 </section>
 
 <footer>
-  <div>
-    <span class="ar">صفحة من أعمال</span><span class="en">A sample by</span>
-    <a href="../">اسحق انور<span class="en"> · Isaac Anwar</span></a>
-  </div>
+  <p class="credit">
+    <span class="ar">صُمّم وبُرمج بواسطة <a href="https://isaacanwarmonir-cell.github.io/">اسحق انور</a></span>
+    <span class="en">Designed and built by <a href="https://isaacanwarmonir-cell.github.io/">Isaac Anwar</a></span>
+  </p>
   <div class="concept-f">
     <span class="ar">نموذج تصميم — ليس موقع عيادة حقيقية</span>
     <span class="en">Design concept, not a real clinic website</span>
   </div>
 </footer>
+
+<div class="stickybar" id="stickybar">
+  <p>
+    <span class="ar">تحب موقع زي ده لعيادتك؟</span>
+    <span class="en">Want a site like this for your clinic?</span>
+  </p>
+  <a id="barwa" href="https://wa.me/9647743518560" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4z"/></svg>
+    <span class="ar">واتساب</span><span class="en">WhatsApp</span>
+  </a>
+</div>
 
 <a class="fab" href="https://wa.me/9647743518560?text=%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84" target="_blank" rel="noopener">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4z"/></svg>
@@ -445,6 +469,8 @@ footer a{color:var(--teal-deep);font-weight:700;text-decoration:none;border-bott
       b.setAttribute('aria-pressed', b.dataset.set===l ? 'true':'false');
     });
     try{localStorage.setItem('clinic-lang',l);}catch(e){}
+    if(typeof syncBar==='function') syncBar();
+    if(typeof setBarH==='function') setTimeout(setBarH,0);
   }
   setLang(saved==='en'?'en':'ar');
   [].forEach.call(document.querySelectorAll('.lang button'),function(b){
@@ -511,13 +537,58 @@ footer a{color:var(--teal-deep);font-weight:700;text-decoration:none;border-bott
     window.addEventListener('orientationchange',onScroll,{passive:true});
   })();
 
-  // form: honest demo panel, nothing is sent
+  // ---- WhatsApp hand-off: whatever she picked travels into the message ----
+  var WA='https://wa.me/9647743518560';
+  function waLink(text){ return WA+'?text='+encodeURIComponent(text); }
+  function lang(){ return document.body.getAttribute('data-lang')==='en'?'en':'ar'; }
+  function bookingMessage(arName,enName){
+    return lang()==='en'
+      ? "I'd like to book: "+enName+" (from the clinic design concept, so it is a request, not a real booking)"
+      : "أريد أحجز: "+arName+" (من نموذج موقع عيادة التجميل، يعني طلب وليس حجز حقيقي)";
+  }
+  // the sticky bar asks him about building a site, so it keeps its own message
+  var barwa=document.getElementById('barwa');
+  function syncBar(){
+    if(!barwa) return;
+    barwa.href = waLink(lang()==='en'
+      ? "I saw the aesthetic clinic design concept and I'd like to know about getting a site like it"
+      : "شفت نموذج موقع عيادة التجميل، أريد أعرف تفاصيل تصميم موقع لعيادتي");
+  }
+  syncBar();
+  var bar=document.getElementById('stickybar');
+  function setBarH(){ document.documentElement.style.setProperty('--barh', bar.offsetHeight+'px'); }
+  setBarH(); window.addEventListener('resize',setBarH);
+
+  // form: the chosen treatment goes into a WhatsApp message to Isaac, and the demo note stays
   var form=document.getElementById('bookform'), note=document.getElementById('demonote');
+  var sel=document.getElementById('f-service');
+  var topic=null; // set when a door was tapped
+  sel.addEventListener('change',function(){ topic=null; });
+  [].forEach.call(document.querySelectorAll('[data-topic-ar]'),function(a){
+    a.addEventListener('click',function(){ topic={ar:a.getAttribute('data-topic-ar'),en:a.getAttribute('data-topic-en')}; });
+  });
+  function chosen(){
+    if(topic) return topic;
+    var o=sel.options[sel.selectedIndex];
+    return {ar:o.getAttribute('data-ar')||o.textContent.trim(), en:o.getAttribute('data-en')||o.textContent.trim()};
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
+    var c=chosen();
+    window.open(waLink(bookingMessage(c.ar,c.en)),'_blank','noopener');
     note.hidden=false;
     note.scrollIntoView({block:'center'});
   });
+
+  // the floating button steps aside over the booking form so nothing sits on the form's own button
+  var fab=document.querySelector('.fab'), book=document.getElementById('book');
+  var heroWa=document.querySelector('#hero .btn-ghost, .hero .btn-ghost, .panel .btn-ghost');
+  var busy={book:false,hero:false};
+  function syncFab(){ fab.classList.toggle('is-hidden', busy.book||busy.hero); }
+  if(fab && 'IntersectionObserver' in window){
+    if(book) new IntersectionObserver(function(es){ es.forEach(function(e){ busy.book=e.isIntersecting; }); syncFab(); },{threshold:0.18}).observe(book);
+    if(heroWa) new IntersectionObserver(function(es){ es.forEach(function(e){ busy.hero=e.isIntersecting; }); syncFab(); },{threshold:0.5}).observe(heroWa);
+  }
 })();
 </script>
 </body>
