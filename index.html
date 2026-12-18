@@ -144,6 +144,32 @@
   .strip::-webkit-scrollbar{display:none}
   .strip img{width:46%;flex:0 0 auto;border-radius:14px;scroll-snap-align:start;background:#000;border:1px solid var(--line)}
 
+  /* script -> film link */
+  #dental,#script{scroll-margin-top:78px}
+  figure:target{outline:2px solid var(--gold);outline-offset:8px;border-radius:22px}
+  .script__cta{margin-top:16px}
+  .script-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--gold-soft);font-weight:800;
+    border-bottom:1px solid rgba(201,164,92,.45);padding-bottom:2px;font-size:14.5px}
+
+  /* voice note */
+  .voice{display:flex;align-items:center;gap:11px;margin-top:22px}
+  .voice[hidden]{display:none}
+  .voice__play{width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid rgba(201,164,92,.5);
+    background:rgba(201,164,92,.12);color:var(--gold-soft);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+  .voice__play:hover{background:rgba(201,164,92,.2)}
+  .voice__play svg{width:17px;height:17px;fill:currentColor;stroke:none}
+  .voice__play .i-pause{display:none}
+  .voice__play.is-playing .i-play{display:none}
+  .voice__play.is-playing .i-pause{display:block}
+  .voice__label{font-size:14.5px;font-weight:700;color:var(--ink-soft)}
+
+  /* faq */
+  .faq{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+  .faq__row{padding:15px 18px;border-top:1px solid var(--line)}
+  .faq__row:first-child{border-top:0}
+  .faq__q{font-size:15px;font-weight:800;color:var(--ink)}
+  .faq__a{font-size:14.5px;color:var(--muted);margin-top:4px}
+
   /* script */
   .script{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:16px 18px}
   .script .lines{list-style:none;padding:0;margin:6px 0 0}
@@ -253,6 +279,14 @@
           <span class="ar">شوف الشغل</span><span class="en">See the work</span>
         </a>
       </div>
+      <div class="voice" id="voice" hidden>
+        <button class="voice__play" id="voiceBtn" type="button" aria-pressed="false">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+        </button>
+        <span class="voice__label"><span class="ar">اسمعني</span><span class="en">Hear from me</span></span>
+        <audio id="voiceAudio" src="voice.mp3" preload="none"></audio>
+      </div>
       <div class="hero__meta">
         <span><i class="dot"></i><span class="ar">مونتاج</span><span class="en">Editing</span></span>
         <span><i class="dot"></i><span class="ar">مواقع</span><span class="en">Websites</span></span>
@@ -299,12 +333,12 @@
           <span class="en">The work</span>
         </h2>
         <span class="sec__note">
-          <span class="ar">فيديوهين وواجهات تطبيق</span>
-          <span class="en">Two films and app screens</span>
+          <span class="ar">ثلاثة أفلام وواجهات تطبيق</span>
+          <span class="en">Three films and app screens</span>
         </span>
       </div>
 
-      <figure class="card">
+      <figure class="card" id="dental">
         <span class="tag"><span class="ar">نموذج</span><span class="en">Sample</span></span>
         <div class="player">
           <video controls playsinline preload="none" poster="dental-poster.jpg">
@@ -329,6 +363,9 @@
             <span class="ar">نموذج سوّيته بنفسي لعرض الأسلوب. مش شغل مدفوع لعيادة حقيقية.</span>
             <span class="en">A sample I made myself to show the style. Not paid work for a real clinic.</span>
           </p>
+          <a class="script-link" href="#script">
+            <span class="ar">السكريبت اللي اشتغل عليه</span><span class="en">The script behind it</span>
+          </a>
         </figcaption>
       </figure>
 
@@ -374,6 +411,29 @@
           <p class="meta">
             <span class="ar">لقطات استخدمتها داخل الإعلان</span>
             <span class="en">Screens I used inside the promo</span>
+          </p>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <div class="player">
+          <video controls playsinline preload="none" poster="hueglade-poster.jpg">
+            <source src="hueglade.mp4" type="video/mp4">
+            <a href="hueglade.mp4"><span class="ar">افتح الفيديو</span><span class="en">Open the video</span></a>
+          </video>
+        </div>
+        <figcaption style="margin-top:16px">
+          <h3>
+            <span class="ar">فيلم قصير متحرك — قناة HueGlade</span>
+            <span class="en">Animated short — the HueGlade book channel</span>
+          </h3>
+          <p class="meta">
+            <span class="ar">٣٣ ثانية · رسوم متحركة · لقناة كتب</span>
+            <span class="en">33 seconds · animation · for a book channel</span>
+          </p>
+          <p class="desc">
+            <span class="ar">فيلم قصير متحرك سوّيته لقناة HueGlade، وهي قناة كتب. مو إعلان لعميل ولا حملة مدفوعة.</span>
+            <span class="en">An animated short I made for HueGlade, a book channel. Not a client advert and not a paid campaign.</span>
           </p>
         </figcaption>
       </figure>
@@ -436,6 +496,12 @@
             <span class="en">Book your appointment today on WhatsApp.</span>
           </li>
         </ol>
+      </div>
+      <div class="script__cta">
+        <a class="btn btn-ghost" href="#dental">
+          <span class="ar">شوف الفيديو اللي طلع من السكريبت ده</span>
+          <span class="en">See the film this script became</span>
+        </a>
       </div>
     </div>
   </section>
@@ -552,10 +618,44 @@
     </div>
   </section>
 
-  <section class="sec contact" id="contact">
+  <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec__head">
         <span class="sec__index">06</span>
+        <h2 class="sec__title">
+          <span class="ar">أسئلة سريعة</span>
+          <span class="en">Quick answers</span>
+        </h2>
+      </div>
+      <div class="faq">
+        <div class="faq__row">
+          <p class="faq__q"><span class="ar">كم ياخد وقت؟</span><span class="en">How long does it take?</span></p>
+          <p class="faq__a"><span class="ar">ثلاثة أيام عمل من أول يوم.</span><span class="en">Three working days from day one.</span></p>
+        </div>
+        <div class="faq__row">
+          <p class="faq__q"><span class="ar">مين يكتب السكريبت؟</span><span class="en">Who writes the script?</span></p>
+          <p class="faq__a"><span class="ar">أنا، وتشوفه قبل أي فلوس.</span><span class="en">I do, and you see it before any money.</span></p>
+        </div>
+        <div class="faq__row">
+          <p class="faq__q"><span class="ar">لو مش عاجبني؟</span><span class="en">What if I don't like it?</span></p>
+          <p class="faq__a"><span class="ar">تعديلين مجانيين على كل إعلان.</span><span class="en">Two free revisions on every ad.</span></p>
+        </div>
+        <div class="faq__row">
+          <p class="faq__q"><span class="ar">أصور فين؟</span><span class="en">Where do you shoot?</span></p>
+          <p class="faq__a"><span class="ar">في مقرّك، أو من موادك أنت.</span><span class="en">At your place, or from your own footage.</span></p>
+        </div>
+        <div class="faq__row">
+          <p class="faq__q"><span class="ar">أدفع إمتى؟</span><span class="en">When do I pay?</span></p>
+          <p class="faq__a"><span class="ar">٥٠٪ قبل و٥٠٪ عند التسليم.</span><span class="en">50% before, 50% on delivery.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="sec__index">07</span>
         <h2 class="sec__title">
           <span class="ar">للتواصل</span>
           <span class="en">Contact</span>
@@ -637,6 +737,26 @@ var NAME_EN = "Isaac Anwar";
   var saved = null;
   try { saved = localStorage.getItem("portfolio-lang"); } catch (e) {}
   apply(saved === "en" ? "en" : "ar");
+
+  var voice = document.getElementById("voice");
+  var vAudio = document.getElementById("voiceAudio");
+  var vBtn = document.getElementById("voiceBtn");
+  if (voice && vAudio && vBtn) {
+    fetch("voice.mp3", { method: "HEAD" }).then(function (r) {
+      if (r.ok) voice.hidden = false;
+    }).catch(function () {});
+    vBtn.addEventListener("click", function () {
+      if (vAudio.paused) { vAudio.play(); } else { vAudio.pause(); }
+    });
+    vAudio.addEventListener("play", function () {
+      vBtn.classList.add("is-playing");
+      vBtn.setAttribute("aria-pressed", "true");
+    });
+    vAudio.addEventListener("pause", function () {
+      vBtn.classList.remove("is-playing");
+      vBtn.setAttribute("aria-pressed", "false");
+    });
+  }
 
   var bar = document.getElementById("topbar");
   function onScroll() {
