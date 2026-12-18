@@ -172,6 +172,16 @@
   .faq__a{font-size:14.5px;color:var(--muted);margin-top:4px}
 
   .prices__note{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+  /* currency switch */
+  .cur{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--panel);margin:4px 0 20px}
+  .cur__btn{appearance:none;border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:13px;font-weight:800;
+    letter-spacing:.04em;padding:7px 15px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+  .cur__btn:hover{background:rgba(201,164,92,.12)}
+  .cur__btn[aria-pressed="true"]{background:rgba(201,164,92,.9);color:#14100a}
+  .cur__btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .prices__rate{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.7;max-width:52ch}
+  .row .price .num{font-variant-numeric:tabular-nums}
+
 
   /* work subheads */
   .subhead{display:flex;align-items:center;gap:12px;margin:30px 0 14px;font-size:14.5px;font-weight:800;color:var(--gold-soft)}
@@ -704,9 +714,14 @@
           <span class="en">Prices</span>
         </h2>
         <span class="sec__note">
-          <span class="ar">بالدينار العراقي</span>
-          <span class="en">In Iraqi dinars</span>
+          <span class="ar">دينار · دولار · جنيه</span>
+          <span class="en">Dinar · dollar · pound</span>
         </span>
+      </div>
+      <div class="cur" role="group" aria-label="Currency">
+        <button type="button" class="cur__btn" data-cur="usd" aria-pressed="false">USD</button>
+        <button type="button" class="cur__btn" data-cur="iqd" aria-pressed="false">IQD</button>
+        <button type="button" class="cur__btn" data-cur="egp" aria-pressed="false">EGP</button>
       </div>
       <h3 class="subhead">
         <span class="ar">مواقع وتطبيقات</span><span class="en">Websites and apps</span>
@@ -720,7 +735,7 @@
               <span class="en">A single page for your project, a WhatsApp button, and it looks right on a phone. Delivery in 3 days.</span>
             </small>
           </span>
-          <span class="price">250,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="250000"><span class="num">250,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
         <div class="row">
           <span class="label">
@@ -730,7 +745,7 @@
               <span class="en">5 pages, a photo gallery, a map, and the basics that get you found on Google. Delivery in a week.</span>
             </small>
           </span>
-          <span class="price">600,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="600000"><span class="num">600,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
         <div class="row">
           <span class="label">
@@ -740,7 +755,7 @@
               <span class="en">Products, a cart, orders without online payment (cash on delivery), and a dashboard you run yourself. Delivery in two weeks.</span>
             </small>
           </span>
-          <span class="price">1,200,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="1200000"><span class="num">1,200,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
         <div class="row">
           <span class="label">
@@ -750,7 +765,7 @@
               <span class="en">One piece of content or one service, an icon on the home screen, works without internet. Delivery in 3 weeks.</span>
             </small>
           </span>
-          <span class="price">1,500,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="1500000"><span class="num">1,500,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
         <div class="row">
           <span class="label">
@@ -760,7 +775,7 @@
               <span class="en">Accounts, notifications, content that updates, and an admin panel. Delivery in 5 to 6 weeks.</span>
             </small>
           </span>
-          <span class="price">3,000,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="3000000"><span class="num">3,000,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
       </div>
 
@@ -776,7 +791,7 @@
               <span class="en">Cut, assembly, colour, voiceover</span>
             </small>
           </span>
-          <span class="price">100,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="100000"><span class="num">100,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
         <div class="row">
           <span class="label">
@@ -786,7 +801,7 @@
               <span class="en">On-site filming + edit</span>
             </small>
           </span>
-          <span class="price">200,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="200000"><span class="num">200,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
         <div class="row">
           <span class="label">
@@ -796,7 +811,7 @@
               <span class="en">Package for one project</span>
             </small>
           </span>
-          <span class="price">400,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="400000"><span class="num">400,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
         <div class="row">
           <span class="label">
@@ -806,7 +821,7 @@
               <span class="en">Ongoing content every month</span>
             </small>
           </span>
-          <span class="price">500,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="500000"><span class="num">500,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
         <div class="row">
           <span class="label">
@@ -816,7 +831,7 @@
               <span class="en">Per reel</span>
             </small>
           </span>
-          <span class="price">75,000<small><span class="ar">د.ع</span><span class="en">IQD</span></small></span>
+          <span class="price" data-iqd="75000"><span class="num">75,000</span><small><span class="ar" data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span><span class="en" data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span></small></span>
         </div>
       </div>
       <p class="prices__foot">
@@ -824,12 +839,16 @@
         <span class="en">Prices are per reel depending on the package, and include the edit and the vertical delivery.</span>
       </p>
       <p class="prices__foot">
-        <span class="ar">صيانة شهرية <strong>100,000 د.ع</strong>، تحديثات ونسخ احتياطي ودعم، تنطبق على الموقع أو التطبيق.</span>
-        <span class="en">Monthly maintenance <strong>100,000 IQD</strong>: updates, backups and support, for the website or the app.</span>
+        <span class="ar">صيانة شهرية <strong class="num" data-iqd="100000">100,000</strong> <span data-iqd-l="د.ع" data-usd-l="دولار" data-egp-l="جنيه">د.ع</span>، تحديثات ونسخ احتياطي ودعم، تنطبق على الموقع أو التطبيق.</span>
+        <span class="en">Monthly maintenance <strong class="num" data-iqd="100000">100,000</strong> <span data-iqd-l="IQD" data-usd-l="USD" data-egp-l="EGP">IQD</span>: updates, backups and support, for the website or the app.</span>
       </p>
       <p class="prices__note">
         <span class="ar">الاستضافة والدومين على العميل، حوالي 75 دولار في السنة.</span>
         <span class="en">Hosting and the domain are paid by the client, about $75 a year.</span>
+      </p>
+      <p class="prices__rate">
+        <span class="ar">السعر بالدينار العراقي. الدولار والجنيه تحويل تقديري بسعر ١٨ كانون الأول ٢٠٢٦: الدولار = ١٬٥١١ دينار، الجنيه المصري = ٢٧٫٩٦ دينار. إذا تغيّر السعر، الدينار هو اللي يمشي.</span>
+        <span class="en">The price is the Iraqi dinar figure. The dollar and pound are indicative conversions at the rate on 18 December 2026: $1 = 1,511 IQD, 1 EGP = 27.96 IQD. If the rate moves, the dinar price is the one that stands.</span>
       </p>
     </div>
   </section>
@@ -1133,6 +1152,41 @@ var NAME_EN = "Isaac Anwar";
       });
     }, { threshold: 0.15 });
     for (var i = 0; i < vids.length; i++) io.observe(vids[i]);
+  })();
+
+
+  /* ---------- currency switch: the dinar is the price, the rest is a conversion ---------- */
+  (function () {
+    var RATES = { usd: 1511, egp: 27.96 };   // 1 USD = 1,511 IQD ; 1 EGP = 27.96 IQD (18 Dec 2026)
+    var btns = document.querySelectorAll(".cur__btn");
+    if (!btns.length) return;
+    function fmt(n) { return n.toLocaleString("en-US"); }
+    function render(cur) {
+      var els = document.querySelectorAll("[data-iqd]");
+      for (var i = 0; i < els.length; i++) {
+        var iqd = parseInt(els[i].getAttribute("data-iqd"), 10) || 0;
+        var num = els[i].querySelector(".num") || els[i];
+        var v = cur === "iqd" ? iqd : Math.round(iqd / RATES[cur]);
+        num.textContent = fmt(v);
+      }
+      var labs = document.querySelectorAll("[data-iqd-l]");
+      for (var j = 0; j < labs.length; j++) {
+        var t = labs[j].getAttribute("data-" + cur + "-l");
+        if (t) labs[j].textContent = t;
+      }
+      for (var k = 0; k < btns.length; k++) {
+        var on = btns[k].getAttribute("data-cur") === cur;
+        btns[k].setAttribute("aria-pressed", on ? "true" : "false");
+        btns[k].classList.toggle("is-on", on);
+      }
+      try { localStorage.setItem("portfolio-cur", cur); } catch (e) {}
+    }
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].addEventListener("click", function () { render(this.getAttribute("data-cur")); });
+    }
+    var saved = null;
+    try { saved = localStorage.getItem("portfolio-cur"); } catch (e) {}
+    render(saved === "iqd" || saved === "egp" ? saved : "usd");
   })();
 
   var bar = document.getElementById("topbar");
